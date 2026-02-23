@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment files (keep .env.example)
+.env
+backend/.env
+
+# Database files (local only)
+backend/data/jobtrack.db
+backend/data/jobtrack.db-shm
+backend/data/jobtrack.db-wal
+
+# JSON data files (legacy, replaced by SQLite)
+backend/data/applications.json
+backend/data/users.json
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Vite cache
+.vite/
