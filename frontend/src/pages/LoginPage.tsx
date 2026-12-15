@@ -8,8 +8,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { Briefcase, Eye, EyeOff, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001/api';
-const BACKEND_URL = API_URL.replace('/api', '');
+import { BACKEND_URL } from '@/lib/api';
 
 export function LoginPage() {
     const [email, setEmail] = useState('');

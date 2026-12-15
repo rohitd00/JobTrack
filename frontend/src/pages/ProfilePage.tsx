@@ -22,7 +22,7 @@ import { Briefcase, ArrowLeft, User, Shield, TriangleAlert, Eye, EyeOff, Loader2
 import { useAuth } from '@/contexts/AuthContext';
 import { toast } from 'sonner';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001/api';
+import { API_URL } from '@/lib/api';
 
 export function ProfilePage() {
     const { user, token, logout, loginWithToken } = useAuth();

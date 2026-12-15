@@ -1,17 +1,18 @@
 const nodemailer = require('nodemailer');
+const config = require('../config');
 
 const transporter = nodemailer.createTransport({
-    host: process.env.EMAIL_HOST || 'smtp.gmail.com',
-    port: parseInt(process.env.EMAIL_PORT || '587'),
-    secure: process.env.EMAIL_SECURE === 'true',
+    host: config.EMAIL_HOST,
+    port: parseInt(config.EMAIL_PORT),
+    secure: config.EMAIL_SECURE,
     auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS,
+        user: config.EMAIL_USER,
+        pass: config.EMAIL_PASS,
     },
 });
 
 async function sendPasswordResetEmail(toEmail, resetUrl) {
-    const from = process.env.EMAIL_FROM || process.env.EMAIL_USER || 'noreply@jobtrack.app';
+    const from = config.EMAIL_FROM || config.EMAIL_USER || 'noreply@jobtrack.app';
     const appName = 'JobTrack';
 
     await transporter.sendMail({

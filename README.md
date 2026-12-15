@@ -2,7 +2,6 @@
 
 A full-stack job application tracking application with authentication, analytics, and a beautiful UI.
 
-![JobTrack Screenshot](https://via.placeholder.com/800x400?text=JobTrack+Screenshot)
 
 ## Features
 
@@ -39,7 +38,7 @@ A full-stack job application tracking application with authentication, analytics
 - Node.js + Express
 - JWT Authentication
 - Passport.js (Google OAuth)
-- JSON file storage (easily upgradable to MongoDB)
+- SQLite file storage (better-sqlite3)
 
 ---
 
@@ -56,39 +55,33 @@ A full-stack job application tracking application with authentication, analytics
 git clone https://github.com/yourusername/jobtrack.git
 cd jobtrack
 
-# Install frontend dependencies
-npm install
-
-# Install backend dependencies
-cd backend
-npm install
-cd ..
+# Install frontend + backend dependencies (from repo root)
+npm run setup
 ```
 
 ### Development
 
 **Terminal 1 - Backend:**
 ```bash
-cd backend
-npm run dev
+npm run dev:backend
 # API: http://localhost:3001
 ```
 
 **Terminal 2 - Frontend:**
 ```bash
-npm run dev
+npm run dev:frontend
 # App: http://localhost:5173
 ```
 
 ### Production Build
 
 ```bash
-# Build frontend
+# Build frontend (outputs to frontend/dist)
 npm run build
 
-# Start production server
+# Start production server (backend serves the built frontend)
 ./start.sh
-# Or: cd backend && npm start
+# Or: npm start
 ```
 
 ---
@@ -97,21 +90,26 @@ npm run build
 
 ```
 jobtrack/
-├── backend/
+├── frontend/            # Vite + React + TypeScript app
 │   ├── src/
-│   │   ├── db/              # Database modules
-│   │   ├── middleware/      # Auth middleware
-│   │   ├── routes/          # API routes
-│   │   └── index.js         # Server entry
-│   └── data/                # JSON data storage
-├── src/
-│   ├── components/          # UI components
-│   ├── contexts/            # React contexts (Auth)
-│   ├── hooks/               # Custom hooks
-│   ├── pages/               # Page components
-│   └── types/               # TypeScript types
-├── dist/                    # Built frontend
-└── DEPLOYMENT.md            # Deployment guide
+│   │   ├── components/  # UI + feature components
+│   │   ├── contexts/    # React contexts (Auth)
+│   │   ├── hooks/       # Custom hooks
+│   │   ├── lib/         # cn() helper + API_URL config
+│   │   ├── pages/       # Page components
+│   │   └── types/       # TypeScript types
+│   └── dist/            # Built frontend (gitignored)
+├── backend/             # Express + SQLite API
+│   ├── src/
+│   │   ├── config/      # Centralized env config (backend/.env)
+│   │   ├── db/          # SQLite schema + user queries
+│   │   ├── middleware/  # JWT auth middleware
+│   │   ├── routes/      # API routes (auth, applications)
+│   │   ├── utils/       # Mailer (password reset)
+│   │   └── index.js     # Server entry
+│   └── data/            # SQLite database file
+├── package.json         # Root scripts: setup / dev:frontend / dev:backend / build
+└── DEPLOYMENT.md        # Deployment guide
 ```
 
 ---
@@ -139,7 +137,7 @@ jobtrack/
 
 ## Environment Variables
 
-### Backend (.env)
+### Backend (`backend/.env`, see `backend/.env.example`)
 ```bash
 PORT=3001
 NODE_ENV=production
@@ -149,7 +147,7 @@ GOOGLE_CLIENT_SECRET=your-google-client-secret
 FRONTEND_URL=https://your-domain.com
 ```
 
-### Frontend (.env)
+### Frontend (`frontend/.env`)
 ```bash
 VITE_API_URL=http://localhost:3001/api
 ```
@@ -169,18 +167,6 @@ See [DEPLOYMENT.md](./DEPLOYMENT.md) for detailed deployment instructions.
 | [VPS (DigitalOcean)](https://digitalocean.com) | Medium | $5-10/mo |
 | [Hetzner](https://hetzner.com) | Medium | €3-5/mo |
 
----
-
-## Screenshots
-
-### Landing Page
-![Landing](https://via.placeholder.com/600x300?text=Landing+Page)
-
-### Dashboard
-![Dashboard](https://via.placeholder.com/600x300?text=Dashboard)
-
-### Application List
-![Applications](https://via.placeholder.com/600x300?text=Applications)
 
 ---
 

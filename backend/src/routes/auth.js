@@ -7,20 +7,18 @@ const GoogleStrategy = require('passport-google-oauth20').Strategy;
 const usersDB = require('../db/users');
 const { generateToken, requireAuth } = require('../middleware/auth');
 const { sendPasswordResetEmail } = require('../utils/mailer');
+const { FRONTEND_URL, JWT_SECRET, BACKEND_URL, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET } = require('../config');
 
 const router = express.Router();
 
-const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:5173';
-const JWT_SECRET = process.env.JWT_SECRET || 'dev-jwt-secret-change-in-production';
-
 // ─── Google OAuth Setup ───────────────────────────────────────────────────────
-if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
+if (GOOGLE_CLIENT_ID && GOOGLE_CLIENT_SECRET) {
     passport.use(
         new GoogleStrategy(
             {
-                clientID: process.env.GOOGLE_CLIENT_ID,
-                clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-                callbackURL: `${process.env.BACKEND_URL || 'http://localhost:3001'}/api/auth/google/callback`,
+                clientID: GOOGLE_CLIENT_ID,
+                clientSecret: GOOGLE_CLIENT_SECRET,
+                callbackURL: `${BACKEND_URL}/api/auth/google/callback`,
             },
             async (accessToken, refreshToken, profile, done) => {
                 try {
@@ -234,8 +232,8 @@ router.delete('/account/data', requireAuth, (req, res) => {
 
 // ─── Google OAuth ─────────────────────────────────────────────────────────────
 router.get('/google', (req, res, next) => {
-    if (!process.env.GOOGLE_CLIENT_ID) return res.status(503).json({ error: 'Google OAuth not configured' });
-    console.log('[Google OAuth] Starting flow, callback URL:', `${process.env.BACKEND_URL || 'http://localhost:3001'}/api/auth/google/callback`);
+    if (!GOOGLE_CLIENT_ID) return res.status(503).json({ error: 'Google OAuth not configured' });
+    console.log('[Google OAuth] Starting flow, callback URL:', `${BACKEND_URL}/api/auth/google/callback`);
     next();
 }, passport.authenticate('google', { scope: ['profile', 'email'], session: true }));
 

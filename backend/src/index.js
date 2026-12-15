@@ -1,5 +1,3 @@
-require('dotenv').config();
-
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
@@ -8,10 +6,11 @@ const passport = require('passport');
 
 const applicationRoutes = require('./routes/applications');
 const authRoutes = require('./routes/auth');
+const config = require('./config');
 
 const app = express();
-const PORT = process.env.PORT || 3001;
-const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:5173';
+const PORT = config.PORT;
+const FRONTEND_URL = config.FRONTEND_URL;
 
 // ── Middleware ────────────────────────────────────────────────────────────────
 app.use(cors({
@@ -20,7 +19,7 @@ app.use(cors({
 }));
 app.use(express.json());
 app.use(session({
-  secret: process.env.SESSION_SECRET || 'dev-session-secret',
+  secret: config.SESSION_SECRET,
   resave: false,
   saveUninitialized: false,
   cookie: {
@@ -42,9 +41,9 @@ app.get('/api/health', (req, res) => {
 });
 
 // ── Serve Frontend (Production) ───────────────────────────────────────────────
-app.use(express.static(path.join(__dirname, '../../dist')));
+app.use(express.static(path.join(__dirname, '../../frontend/dist')));
 app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, '../../dist/index.html'));
+  res.sendFile(path.join(__dirname, '../../frontend/dist/index.html'));
 });
 
 // ── Error Handling ────────────────────────────────────────────────────────────
@@ -56,5 +55,5 @@ app.use((err, req, res, next) => {
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
   console.log(`API: http://localhost:${PORT}/api`);
-  console.log(`Google OAuth: ${process.env.GOOGLE_CLIENT_ID ? 'enabled' : 'disabled (no credentials)'}`);
+  console.log(`Google OAuth: ${config.GOOGLE_CLIENT_ID ? 'enabled' : 'disabled (no credentials)'}`);
 });
